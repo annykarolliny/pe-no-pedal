@@ -81,6 +81,21 @@ para a disciplina de Algoritmos e Lógica de Programação.
 O uso é restrito aos avaliadores e autores do projeto.
 '''
 
+clientes = {
+    '00911134510': ['Anny Karolliny', '99999-9999', 'anny@ufrn.br'],
+    '11234678234': ['Vitória Régia', '11111-1111', 'vitoria@gmail.com'],
+}
+
+bicicletas = {
+    1: ['MTB', 'Disponível', 1000],
+    2: ['Speed', 'Disponível', 2500]
+}
+
+locacoes = {
+    1: ['22/05/2026 14:30', '22/05/2026 15:30', 0, 20],
+    2: ['26/05/2026 16:00', '26/05/2026 16:30', 10, 15]
+}
+
 print(menuPrincipal)
 
 opcaoMenuPrincipal = int(input('Informe a opção desejada: '))
@@ -103,24 +118,30 @@ while opcaoMenuPrincipal != 0:
             telCliente = input('Informe o telefone do cliente: ')
             emailCliente = input('Informe o e-mail do cliente: ')
 
+            clientes[cpfCliente] = [nomeCliente, telCliente, emailCliente]
+
             print()
             print('CLIENTE CADASTRADO COM SUCESSO!')
-            time.sleep(2)
+            print()
+
+            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
         elif opcaoMenuClientes == 2:
             print('Visualização das informações do CLIENTE')
             print()
 
             cpfCliente = input('Informe o CPF do cliente: ')
-
             print()
-            print('CLIENTE ENCONTRADO!')
 
-            print('''
-            NOME: Anny Karolliny de Oliveira Silva
-            CPF: 111.111.111-11
-            TELEFONE: (84) 98627-3833
-            E-MAIL: anny.karolliny.121@ufrn.edu.br
-            ''')
+            if cpfCliente in clientes:
+                print('CLIENTE ENCONTRADO!')
+
+                print(f'''
+                NOME: {clientes[cpfCliente][0]}
+                TELEFONE: {clientes[cpfCliente][1]}
+                E-MAIL: {clientes[cpfCliente][2]}
+                ''')
+            else:
+                print('O cliente não está na lista de cadastro!')
 
             time.sleep(4)
         elif opcaoMenuClientes == 3:
@@ -128,31 +149,27 @@ while opcaoMenuPrincipal != 0:
             print()
 
             cpfCliente = input('Informe o CPF do cliente que deseja-se atualizar: ')
-
             print()
-            print('CLIENTE ENCONTRADO!')
-          
-            print('''
-            NOME: Anny Karolliny de Oliveira Silva
-            CPF: 111.111.111-11
-            TELEFONE: (84) 98627-3833
-            E-MAIL: anny.karolliny.121@ufrn.edu.br
-            ''')
 
-            novoNomeCliente = input('Informe o novo nome do cliente: ')
-            novoCpfCliente = input('Informe o novo CPF do cliente: ')
-            novoTelCliente = input('Informe o novo telefone do cliente: ')
-            novoEmailCliente = input('Informe o novo e-mail do cliente: ')
-   
-            print()
-            print('DADOS ATUALIZADOS COM SUCESSO!')
+            if cpfCliente in clientes:
+                print('CLIENTE ENCONTRADO!')
 
-            print('''
-            NOME: Anna Karla dos Santos Souza
-            CPF: 222.222.222-22
-            TELEFONE: (83) 99381-5092
-            E-MAIL: anna.karla@aluno.uepb.edu.br
-            ''')
+                print(f'''
+                NOME: {clientes[cpfCliente][0]}
+                TELEFONE: {clientes[cpfCliente][1]}
+                E-MAIL: {clientes[cpfCliente][2]}
+                ''')
+
+                novoNomeCliente = input('Informe o novo nome do cliente: ')
+                novoTelCliente = input('Informe o novo telefone do cliente: ')
+                novoEmailCliente = input('Informe o novo e-mail do cliente: ')
+
+                clientes[cpfCliente] = [novoNomeCliente, novoTelCliente, novoEmailCliente]
+
+                print()
+                print('DADOS ATUALIZADOS COM SUCESSO!')
+            else:
+                print('O cliente não existe na lista de cadastro!')
 
             time.sleep(4)
         elif opcaoMenuClientes == 4:
@@ -160,26 +177,29 @@ while opcaoMenuPrincipal != 0:
             print()
 
             cpfCliente = input('Informe o CPF do cliente que deseja-se excluir: ')
-
             print()
-            print('CLIENTE ENCONTRADO!')
 
-            print('''
-            NOME: Anny Karolliny de Oliveira Silva
-            CPF: 111.111.111-11
-            TELEFONE: (84) 98627-3833
-            E-MAIL: anny.karolliny.121@ufrn.edu.br
-            ''')
+            if cpfCliente in clientes:
+                print('CLIENTE ENCONTRADO!')
+                print()
 
-            print('CLIENTE EXCLUÍDO COM SUCESSO!')
+                resposta = input('Deseja realmente excluir esse cliente (s/n)? ').upper()
+                print()
 
-            time.sleep(2)
+                if resposta == 'S':
+                    del clientes[cpfCliente]
+                    print('CLIENTE EXCLUÍDO COM SUCESSO!')
+                    time.sleep(1)
+                else:
+                    input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
+            else:
+                print('O cliente não está presente na lista de cadastro!')
+                time.sleep(2)       
         elif opcaoMenuClientes == 0:
             print('Retornando ao MENU PRINCIPAL...')
             time.sleep(1)
         else:
             print('Opção inválida!')
-
             time.sleep(2)
 
     elif opcaoMenuPrincipal == 2:
@@ -199,76 +219,83 @@ while opcaoMenuPrincipal != 0:
             statusBicicleta = input('Informe o status da bicicleta: ')
             valorBicicleta = float(input('Informe o valor da bicicleta: '))
 
+            bicicletas[idBicicleta] = [modeloBicicleta, statusBicicleta, valorBicicleta]
+
             print()
             print('BICICLETA CADASTRADA COM SUCESSO!')
-            time.sleep(2)
+            print()
+
+            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
         elif opcaoMenuBicicletas == 2:
             print('Visualização das informações da BICICLETA')
             print()
 
-            idBicicleta = input('Informe o ID da bicicleta: ')
-
+            idBicicleta = int(input('Informe o ID da bicicleta: '))
             print()
-            print('BICICLETA ENCONTRADA!')
 
-            print('''
-            MODELO: Mountain Bike (MTB)
-            ID: 1
-            STATUS: Disponível
-            VALOR: 1.200
-            ''')
+            if idBicicleta in bicicletas:
+                print('BICICLETA ENCONTRADA!')
+
+                print(f'''
+                MODELO: {bicicletas[idBicicleta][0]}
+                STATUS DA BICICLETA: {bicicletas[idBicicleta][1]}
+                VALOR: {bicicletas[idBicicleta][2]}
+                ''')
+            else:
+                print('A bicicleta não está na lista de cadastro!')
 
             time.sleep(4)
         elif opcaoMenuBicicletas == 3:
             print('Atualização de dados da BICICLETA')
             print()
 
-            idBicicleta = input('Informe o ID da bicicleta que deseja-se atualizar: ')
+            idBicicleta = int(input('Informe o ID da bicicleta que deseja-se atualizar: '))
 
-            print()
-            print('BICICLETA ENCONTRADA!')
-          
-            print('''
-            MODELO: Mountain Bike (MTB)
-            ID: 1
-            STATUS: Disponível
-            VALOR: 1.200
-            ''')
+            if idBicicleta in bicicletas:
+                print('BICICLETA ENCONTRADA!')
 
-            novoModeloBicicleta = input('Informe o novo modelo da bicicleta: ')
-            novoIdBicicleta = int(input('Informe o novo ID da bicicleta: '))
-            novoStatusBicicleta = input('Informe o novo status da bicicleta: ')
-            novoValorBicicleta = float(input('Informe o novo valor da bicicleta: '))
-            print()
+                print(f'''
+                MODELO: {bicicletas[idBicicleta][0]}
+                STATUS DA BICICLETA: {bicicletas[idBicicleta][1]}
+                VALOR: {bicicletas[idBicicleta][2]}
+                ''')
 
-            print('DADOS ATUALIZADOS COM SUCESSO!')
-            print('''
-            MODELO: BMX
-            ID: 2
-            STATUS: Indisponível
-            VALOR: 900
-            ''')
+                novoModeloBicicleta = input('Informe o novo modelo da bicicleta: ')
+                novoStatusBicicleta = input('Informe o novo status da bicicleta: ')
+                novoValorBicicleta = float(input('Informe o novo valor da bicicleta: '))
 
-            time.sleep(4)
+                bicicletas[idBicicleta] = [novoModeloBicicleta, novoStatusBicicleta, novoValorBicicleta]
+
+                print()
+                print('DADOS ATUALIZADOS COM SUCESSO!')
+            else:
+                print('A bicicleta não se encontra na lista de cadastro!')
+
+                time.sleep(4)
         elif opcaoMenuBicicletas == 4:
             print('Exclusão de dados da BICICLETA')
             print()
 
-            idBicicleta = input('Informe o ID da bicicleta que deseja-se excluir: ')
-
+            idBicicleta = int(input('Informe o ID da bicicleta que deseja-se excluir: '))
             print()
-            print('BICICLETA ENCONTRADA!')
 
-            print('''
-            MODELO: Mountain Bike (MTB)
-            ID: 1
-            STATUS: Disponível
-            VALOR: 1.200
-            ''')
+            if idBicicleta in bicicletas:
+                print('BICICLETA ENCONTRADA!')
+                print()
 
-            print('BICICLETA EXCLUÍDA COM SUCESSO!')
+                resposta = input('Deseja realmente excluir essa bicicleta (s/n)? ').upper()
+                print()
 
-            time.sleep(2)
+                if resposta == 'S':
+                    del bicicletas[idBicicleta]
+                    print('BICICLETA EXCLUÍDA COM SUCESSO!')
+                    time.sleep(1)
+                else:
+                    print('A BICICLETA NÃO FOI EXCLUÍDA E CONTINUA NA LISTA DE CADASTRO.')
+                    input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
+            else:
+                print('A bicicleta não está na lista de cadastro!')
+                time.sleep(2)
         elif opcaoMenuBicicletas == 0:
             print('Retornando ao MENU PRINCIPAL...')
             time.sleep(1)
@@ -290,86 +317,92 @@ while opcaoMenuPrincipal != 0:
             print()
 
             idLocacao = int(input('Informe o ID da locação: '))
-            checkinLocacao = input('Informe a data e hora do check-in da locação: ')
-            checkoutLocacao = input('Informe a data e hora do check-out da locação: ')
-            atrasoLocacao = input('Se houve atraso, informe o tempo de atraso: ')
+            checkinLocacao = input('Informe a data e hora do check-in da locação (dd/mm/aaaa hh:mm): ')
+            checkoutLocacao = input('Informe a data e hora do check-out da locação (dd/mm/aaaa hh:mm): ')
+            atrasoLocacao = int(input('Informe o tempo de atraso em minutos: '))
             valorLocacao = float(input('Informe o valor da locação: '))
+
+            locacoes[idLocacao] = [checkinLocacao, checkoutLocacao, atrasoLocacao, valorLocacao]
 
             print()
             print('LOCAÇÃO CADASTRADA COM SUCESSO!')
-            time.sleep(2)
+            print()
+
+            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
         elif opcaoMenuLocacoes == 2:
             print('Visualização das informações da LOCAÇÃO')
             print()
 
-            idLocacao = input('Informe o ID da locação: ')
-
+            idLocacao = int(input('Informe o ID da locação: '))
             print()
-            print('LOCAÇÃO ENCONTRADA!')
 
-            print('''
-            ID: 1
-            CHECK-IN: 29/05/2026 13:00
-            CHECK-OUT: 29/05/2026 15:30
-            ATRASO: 0
-            VALOR DA LOCAÇÃO: 37.50
-            ''')
+            if idLocacao in locacoes:
+                print('LOCAÇÃO ENCONTRADA!')
+
+                print(f'''
+                CHECK-IN DA LOCAÇÃO: {locacoes[idLocacao][0]}
+                CHECK-OUT DA LOCAÇÃO: {locacoes[idLocacao][1]}
+                ATRASO: {locacoes[idLocacao][2]} minutos
+                VALOR DA LOCAÇÃO: {locacoes[idLocacao][3]}
+                ''')
+            else:
+                print('A locação não está na lista de cadastro!')
 
             time.sleep(4)
         elif opcaoMenuLocacoes == 3:
             print('Atualização de dados da LOCAÇÃO')
             print()
 
-            idLocacao = input('Informe o ID da locação que deseja-se atualizar: ')
-
-            print()
-            print('LOCAÇÃO ENCONTRADA!')
-          
-            print('''
-            ID: 1
-            CHECK-IN: 29/05/2026 13:00
-            CHECK-OUT: 29/05/2026 15:30
-            ATRASO: 0
-            VALOR DA LOCAÇÃO: 37.50
-            ''')
-
-            novoIdLocacao = int(input('Informe o novo ID da locação: '))
-            novoCheckInLocacao = input('Informe a nova data e hora do check-in da locação: ')
-            novoCheckOutLocacao = input('Informe a nova data e hora do check-out da locação: ')
-            novoAtrasoLocacao = input('Se houve atraso, informe o novo tempo de atraso: ')
-            novoValorLocacao = float(input('Informe o novo valor da locação: '))
+            idLocacao = int(input('Informe o ID da locação que deseja-se atualizar: '))
             print()
 
-            print('DADOS ATUALIZADOS COM SUCESSO!')
-            print('''
-            ID: 2
-            CHECK-IN: 30/05/2026 13:00
-            CHECK-OUT: 30/05/2026 14:00
-            ATRASO: 0
-            VALOR DA LOCAÇÃO: 15.00
-            ''')
+            if idLocacao in locacoes:
+                print('LOCAÇÃO ENCONTRADA!')
+
+                print(f'''
+                CHECK-IN DA LOCAÇÃO: {locacoes[idLocacao][0]}
+                CHECK-OUT DA LOCAÇÃO: {locacoes[idLocacao][1]}
+                ATRASO: {locacoes[idLocacao][2]} minutos
+                VALOR DA LOCAÇÃO: {locacoes[idLocacao][3]}
+                ''')
+
+                novoCheckInLocacao = input('Informe a nova data e hora do check-in da locação: ')
+                novoCheckOutLocacao = input('Informe a nova data e hora do check-out da locação: ')
+                novoAtrasoLocacao = input('Se houve atraso, informe o novo tempo de atraso: ')
+                novoValorLocacao = float(input('Informe o novo valor da locação: '))
+                
+                locacoes[idLocacao] = [novoCheckInLocacao, novoCheckOutLocacao, novoAtrasoLocacao, novoValorLocacao]
+
+                print()
+                print('DADOS ATUALIZADOS COM SUCESSO!')
+            else:
+                print('A locação não está na lista de cadastro!')
 
             time.sleep(4)
         elif opcaoMenuLocacoes == 4:
             print('Exclusão de dados da LOCAÇÃO')
             print()
 
-            idLocacao = input('Informe o ID da locação que deseja-se excluir: ')
-
+            idLocacao = int(input('Informe o ID da locação que deseja-se excluir: '))
             print()
-            print('LOCAÇÃO ENCONTRADA!')
 
-            print('''
-            ID: 1
-            CHECK-IN: 29/05/2026 13:00
-            CHECK-OUT: 29/05/2026 15:30
-            ATRASO: 0
-            VALOR DA LOCAÇÃO: 37.50
-            ''')
+            if idLocacao in locacoes:
+                print('LOCAÇÃO ENCONTRADA!')
+                print()
 
-            print('LOCAÇÃO EXCLUÍDA COM SUCESSO!')
+                resposta = input('Deseja realmente excluir essa locação (s/n)? ').upper()
+                print()
 
-            time.sleep(2)
+                if resposta == 'S':
+                    del locacoes[idLocacao]
+                    print('LOCAÇÃO EXCLUÍDA COM SUCESSO!')
+                    time.sleep(1)
+                else:
+                    print('A LOCAÇÃO NÃO FOI EXCLUÍDA E CONTINUA NA LISTA DE CADASTRO.')
+                    input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
+            else:
+                print('A locação não existe na lista de cadastro!')
+                time.sleep(2)
         elif opcaoMenuLocacoes == 0:
             print('Retornando ao MENU PRINCIPAL...')
             time.sleep(1)
@@ -389,59 +422,37 @@ while opcaoMenuPrincipal != 0:
         if opcaoMenuRelatorio == 1:
             print('LISTAGEM DE TODOS OS CLIENTES: ')
 
-            print('''
-            NOME: Anny Karolliny de Oliveira Silva
-            CPF: 111.111.111-11
-            TELEFONE: (84) 98627-3833
-            E-MAIL: anny.karolliny.121@ufrn.edu.br
-            ''')
-
-            print('''
-            NOME: Vitória Régia de Oliveira Silva
-            CPF: 222.222.222-22
-            TELEFONE: (84) 99999-9999
-            E-MAIL: vit.regia@gmail.com
-            ''')
-
-            time.sleep(4)
+            for cpfCliente in clientes:
+                print(f'''
+                NOME: {clientes[cpfCliente][0]}
+                TELEFONE: {clientes[cpfCliente][1]}
+                E-MAIL: {clientes[cpfCliente][2]}
+                ''')
+            
+            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
         elif opcaoMenuRelatorio == 2:
             print('LISTAGEM DE TODAS AS BICICLETAS: ')
 
-            print('''
-            MODELO: Mountain Bike (MTB)
-            ID: 1
-            STATUS: Disponível
-            VALOR: 1.200
-            ''')
-
-            print('''
-            MODELO: Bicicleta Urbana
-            ID: 2
-            STATUS: Disponível
-            VALOR: 2.000
-            ''')
-
-            time.sleep(4)
+            for idBicicleta in bicicletas:
+                print(f'''
+                MODELO: {bicicletas[idBicicleta][0]}
+                STATUS DA BICICLETA: {bicicletas[idBicicleta][1]}
+                VALOR: {bicicletas[idBicicleta][2]}
+                ''')
+            
+            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
         elif opcaoMenuRelatorio == 3:
             print('LISTAGEM DE TODAS AS LOCAÇÕES: ')
 
-            print('''
-            ID: 1
-            CHECK-IN: 29/05/2026 13:00
-            CHECK-OUT: 29/05/2026 15:30
-            ATRASO: 0
-            VALOR DA LOCAÇÃO: 30.00
-            ''')
+            for idLocacao in locacoes:
+                print(f'''
+                CHECK-IN DA LOCAÇÃO: {locacoes[idLocacao][0]}
+                CHECK-OUT DA LOCAÇÃO: {locacoes[idLocacao][1]}
+                ATRASO: {locacoes[idLocacao][2]} minutos
+                VALOR DA LOCAÇÃO: {locacoes[idLocacao][3]}
+                ''')
 
-            print('''
-            ID: 2
-            CHECK-IN: 31/05/2026 13:30
-            CHECK-OUT: 31/05/2026 15:00
-            ATRASO: 0
-            VALOR DA LOCAÇÃO: 22.50
-            ''')
-
-            time.sleep(4)
+            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
         elif opcaoMenuRelatorio == 0:
             print('Retornando ao MENU PRINCIPAL...')
             time.sleep(1)
