@@ -81,20 +81,46 @@ para a disciplina de Algoritmos e Lógica de Programação.
 O uso é restrito aos avaliadores e autores do projeto.
 '''
 
-clientes = {
-    '00911134510': ['Anny Karolliny', '99999-9999', 'anny@ufrn.br'],
-    '11234678234': ['Vitória Régia', '11111-1111', 'vitoria@gmail.com'],
-}
+clientes = {}
 
-bicicletas = {
-    1: ['MTB', 'Disponível', 1000],
-    2: ['Speed', 'Disponível', 2500]
-}
+try:
+    arq = open('clientes.txt', 'r')
 
-locacoes = {
-    1: ['22/05/2026 14:30', '22/05/2026 15:30', 0, 20],
-    2: ['26/05/2026 16:00', '26/05/2026 16:30', 10, 15]
-}
+    for linha in arq:
+        dados = linha.strip().split(';')
+        clientes[dados[0]] = [dados[1], dados[2], dados[3]]
+
+    arq.close()
+except:
+    clientes = {}
+
+
+bicicletas = {}
+
+try:
+    arq = open('bicicletas.txt', 'r')
+
+    for linha in arq:
+        dados = linha.strip().split(';')
+        bicicletas[int(dados[0])] = [dados[1], dados[2], float(dados[3])]
+
+    arq.close()
+except:
+    bicicletas = {}
+
+
+locacoes = {}
+
+try:
+    arq = open('locacoes.txt', 'r')
+
+    for linha in arq:
+        dados = linha.strip().split(';')
+        locacoes[int(dados[0])] = [dados[1], dados[2], int(dados[3]), float(dados[4])]
+
+    arq.close()
+except:
+    locacoes = {}
 
 print(menuPrincipal)
 
@@ -119,6 +145,16 @@ while opcaoMenuPrincipal != 0:
             emailCliente = input('Informe o e-mail do cliente: ')
 
             clientes[cpfCliente] = [nomeCliente, telCliente, emailCliente]
+
+            arq = open('clientes.txt', 'w')
+
+            for cpf in clientes:
+                arq.write(cpf + ';')
+                arq.write(clientes[cpf][0] + ';')
+                arq.write(clientes[cpf][1] + ';')
+                arq.write(clientes[cpf][2] + '\n')
+
+            arq.close()
 
             print()
             print('CLIENTE CADASTRADO COM SUCESSO!')
@@ -166,6 +202,16 @@ while opcaoMenuPrincipal != 0:
 
                 clientes[cpfCliente] = [novoNomeCliente, novoTelCliente, novoEmailCliente]
 
+                arq = open('clientes.txt', 'w')
+
+                for cpf in clientes:
+                    arq.write(cpf + ';')
+                    arq.write(clientes[cpf][0] + ';')
+                    arq.write(clientes[cpf][1] + ';')
+                    arq.write(clientes[cpf][2] + '\n')
+
+                arq.close()
+
                 print()
                 print('DADOS ATUALIZADOS COM SUCESSO!')
             else:
@@ -188,6 +234,17 @@ while opcaoMenuPrincipal != 0:
 
                 if resposta == 'S':
                     del clientes[cpfCliente]
+
+                    arq = open('clientes.txt', 'w')
+
+                    for cpf in clientes:
+                        arq.write(cpf + ';')
+                        arq.write(clientes[cpf][0] + ';')
+                        arq.write(clientes[cpf][1] + ';')
+                        arq.write(clientes[cpf][2] + '\n')
+
+                    arq.close()
+
                     print('CLIENTE EXCLUÍDO COM SUCESSO!')
                     time.sleep(1)
                 else:
@@ -220,6 +277,16 @@ while opcaoMenuPrincipal != 0:
             valorBicicleta = float(input('Informe o valor da bicicleta: '))
 
             bicicletas[idBicicleta] = [modeloBicicleta, statusBicicleta, valorBicicleta]
+
+            arq = open('bicicletas.txt', 'w')
+
+            for idBicicleta in bicicletas:
+                arq.write(str(idBicicleta) + ';')
+                arq.write(bicicletas[idBicicleta][0] + ';')
+                arq.write(bicicletas[idBicicleta][1] + ';')
+                arq.write(str(bicicletas[idBicicleta][2]) + '\n')
+
+            arq.close()
 
             print()
             print('BICICLETA CADASTRADA COM SUCESSO!')
@@ -266,6 +333,16 @@ while opcaoMenuPrincipal != 0:
 
                 bicicletas[idBicicleta] = [novoModeloBicicleta, novoStatusBicicleta, novoValorBicicleta]
 
+                arq = open('bicicletas.txt', 'w')
+
+                for idBicicleta in bicicletas:
+                    arq.write(str(idBicicleta) + ';')
+                    arq.write(bicicletas[idBicicleta][0] + ';')
+                    arq.write(bicicletas[idBicicleta][1] + ';')
+                    arq.write(str(bicicletas[idBicicleta][2]) + '\n')
+
+                arq.close()
+
                 print()
                 print('DADOS ATUALIZADOS COM SUCESSO!')
             else:
@@ -288,6 +365,17 @@ while opcaoMenuPrincipal != 0:
 
                 if resposta == 'S':
                     del bicicletas[idBicicleta]
+
+                    arq = open('bicicletas.txt', 'w')
+
+                    for idBicicleta in bicicletas:
+                        arq.write(str(idBicicleta) + ';')
+                        arq.write(bicicletas[idBicicleta][0] + ';')
+                        arq.write(bicicletas[idBicicleta][1] + ';')
+                        arq.write(str(bicicletas[idBicicleta][2]) + '\n')
+
+                    arq.close()
+
                     print('BICICLETA EXCLUÍDA COM SUCESSO!')
                     time.sleep(1)
                 else:
@@ -323,6 +411,17 @@ while opcaoMenuPrincipal != 0:
             valorLocacao = float(input('Informe o valor da locação: '))
 
             locacoes[idLocacao] = [checkinLocacao, checkoutLocacao, atrasoLocacao, valorLocacao]
+
+            arq = open('locacoes.txt', 'w')
+
+            for idLocacao in locacoes:
+                arq.write(str(idLocacao) + ';')
+                arq.write(locacoes[idLocacao][0] + ';')
+                arq.write(locacoes[idLocacao][1] + ';')
+                arq.write(str(locacoes[idLocacao][2]) + ';')
+                arq.write(str(locacoes[idLocacao][3]) + '\n')
+
+            arq.close()
 
             print()
             print('LOCAÇÃO CADASTRADA COM SUCESSO!')
@@ -373,6 +472,17 @@ while opcaoMenuPrincipal != 0:
                 
                 locacoes[idLocacao] = [novoCheckInLocacao, novoCheckOutLocacao, novoAtrasoLocacao, novoValorLocacao]
 
+                arq = open('locacoes.txt', 'w')
+
+                for idLocacao in locacoes:
+                    arq.write(str(idLocacao) + ';')
+                    arq.write(locacoes[idLocacao][0] + ';')
+                    arq.write(locacoes[idLocacao][1] + ';')
+                    arq.write(str(locacoes[idLocacao][2]) + ';')
+                    arq.write(str(locacoes[idLocacao][3]) + '\n')
+
+                arq.close()
+
                 print()
                 print('DADOS ATUALIZADOS COM SUCESSO!')
             else:
@@ -395,6 +505,18 @@ while opcaoMenuPrincipal != 0:
 
                 if resposta == 'S':
                     del locacoes[idLocacao]
+
+                    arq = open('locacoes.txt', 'w')
+
+                    for idLocacao in locacoes:
+                        arq.write(str(idLocacao) + ';')
+                        arq.write(locacoes[idLocacao][0] + ';')
+                        arq.write(locacoes[idLocacao][1] + ';')
+                        arq.write(str(locacoes[idLocacao][2]) + ';')
+                        arq.write(str(locacoes[idLocacao][3]) + '\n')
+
+                    arq.close()
+
                     print('LOCAÇÃO EXCLUÍDA COM SUCESSO!')
                     time.sleep(1)
                 else:
@@ -479,4 +601,4 @@ while opcaoMenuPrincipal != 0:
     opcaoMenuPrincipal = int(input('Informe a opção desejada: '))
 
 print()
-print('Até à próxima!')
+print('Até à próxima! Agradecemos por utilizar o nosso sistema PÉ NO PEDAL.')
