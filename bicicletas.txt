@@ -1,1 +1,1 @@
-1;Urbana;Disponivel;2000.0
+1;Aro;Urbana;Alugada;50.0;Ativa

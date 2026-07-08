@@ -1,1 +1,3 @@
-11111111111;Anny Silva;84986273833;anny.silva@ufrn.edu.br
+13457689310;Anna Karla;84987123456;anna@gmail.com;18/06/2003;Ativo
+12116484430;Anny Oliveira;84986273833;anny@gmail.com;13/09/2005;Inativo
+09812345691;Anny Karolliny;84987102834;annyoliveira@gmail.com;10/09/2010;Ativo

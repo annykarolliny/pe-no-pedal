@@ -1,5 +1,11 @@
 import os
 import time
+from datetime import datetime
+
+from clientes import (carregar_clientes, cadastrar_cliente, exibir_cliente, atualizar_cliente, excluir_cliente)
+from bicicletas import (carregar_bicicletas, cadastrar_bicicleta, exibir_bicicleta, atualizar_bicicleta, excluir_bicicleta)
+from locacoes import (carregar_locacoes, cadastrar_locacao, exibir_locacao, atualizar_locacao, excluir_locacao)
+from relatorios import (listar_clientes, clientes_mes_nascimento, clientes_bicicleta_alugada, listar_bicicletas, bicicletas_faixa_preco, bicicletas_alugadas_mais_2_dias, listar_locacoes, locacoes_com_atraso, locacoes_sem_atraso_cliente_a)
 
 menuPrincipal = '''
 --------------------------------------
@@ -60,8 +66,14 @@ menuRelatorios = '''
 ---------------------------------
 
 [1] --> LISTAR Clientes
-[2] --> LISTAR Bicicletas
-[3] --> LISTAR Locações
+[2] --> CLIENTES por mês de nascimento
+[3] --> CLIENTES que possuem BICICLETA alugada
+[4] --> LISTAR Bicicletas
+[5] --> BICICLETAS por faixa de preço
+[6] --> BICICLETAS alugadas por mais de 2 dias
+[7] --> LISTAR Locações
+[8] --> LOCAÇÕES com atraso
+[9] --> LOCAÇÕES sem atrasos de CLIENTES que iniciam com a letra 'A'
 
 [0] RETORNAR AO MENU PRINCIPAL
 '''
@@ -81,46 +93,10 @@ para a disciplina de Algoritmos e Lógica de Programação.
 O uso é restrito aos avaliadores e autores do projeto.
 '''
 
-clientes = {}
 
-try:
-    arq = open('clientes.txt', 'r')
-
-    for linha in arq:
-        dados = linha.strip().split(';')
-        clientes[dados[0]] = [dados[1], dados[2], dados[3]]
-
-    arq.close()
-except:
-    clientes = {}
-
-
-bicicletas = {}
-
-try:
-    arq = open('bicicletas.txt', 'r')
-
-    for linha in arq:
-        dados = linha.strip().split(';')
-        bicicletas[int(dados[0])] = [dados[1], dados[2], float(dados[3])]
-
-    arq.close()
-except:
-    bicicletas = {}
-
-
-locacoes = {}
-
-try:
-    arq = open('locacoes.txt', 'r')
-
-    for linha in arq:
-        dados = linha.strip().split(';')
-        locacoes[int(dados[0])] = [dados[1], dados[2], int(dados[3]), float(dados[4])]
-
-    arq.close()
-except:
-    locacoes = {}
+clientes = carregar_clientes()
+bicicletas = carregar_bicicletas()
+locacoes = carregar_locacoes()
 
 print(menuPrincipal)
 
@@ -136,127 +112,19 @@ while opcaoMenuPrincipal != 0:
         os.system('cls')
 
         if opcaoMenuClientes == 1:
-            print('Cadastro das informações do CLIENTE')
-            print()
-
-            nomeCliente = input('Informe o nome do cliente: ')
-            cpfCliente = input('Informe o CPF do cliente: ')
-            telCliente = input('Informe o telefone do cliente: ')
-            emailCliente = input('Informe o e-mail do cliente: ')
-
-            clientes[cpfCliente] = [nomeCliente, telCliente, emailCliente]
-
-            arq = open('clientes.txt', 'w')
-
-            for cpf in clientes:
-                arq.write(cpf + ';')
-                arq.write(clientes[cpf][0] + ';')
-                arq.write(clientes[cpf][1] + ';')
-                arq.write(clientes[cpf][2] + '\n')
-
-            arq.close()
-
-            print()
-            print('CLIENTE CADASTRADO COM SUCESSO!')
-            print()
-
-            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
+            cadastrar_cliente(clientes)
         elif opcaoMenuClientes == 2:
-            print('Visualização das informações do CLIENTE')
-            print()
-
-            cpfCliente = input('Informe o CPF do cliente: ')
-            print()
-
-            if cpfCliente in clientes:
-                print('CLIENTE ENCONTRADO!')
-
-                print(f'''
-                NOME: {clientes[cpfCliente][0]}
-                TELEFONE: {clientes[cpfCliente][1]}
-                E-MAIL: {clientes[cpfCliente][2]}
-                ''')
-            else:
-                print('O cliente não está na lista de cadastro!')
-
-            time.sleep(4)
+            exibir_cliente(clientes)
         elif opcaoMenuClientes == 3:
-            print('Atualização de dados do CLIENTE')
-            print()
-
-            cpfCliente = input('Informe o CPF do cliente que deseja-se atualizar: ')
-            print()
-
-            if cpfCliente in clientes:
-                print('CLIENTE ENCONTRADO!')
-
-                print(f'''
-                NOME: {clientes[cpfCliente][0]}
-                TELEFONE: {clientes[cpfCliente][1]}
-                E-MAIL: {clientes[cpfCliente][2]}
-                ''')
-
-                novoNomeCliente = input('Informe o novo nome do cliente: ')
-                novoTelCliente = input('Informe o novo telefone do cliente: ')
-                novoEmailCliente = input('Informe o novo e-mail do cliente: ')
-
-                clientes[cpfCliente] = [novoNomeCliente, novoTelCliente, novoEmailCliente]
-
-                arq = open('clientes.txt', 'w')
-
-                for cpf in clientes:
-                    arq.write(cpf + ';')
-                    arq.write(clientes[cpf][0] + ';')
-                    arq.write(clientes[cpf][1] + ';')
-                    arq.write(clientes[cpf][2] + '\n')
-
-                arq.close()
-
-                print()
-                print('DADOS ATUALIZADOS COM SUCESSO!')
-            else:
-                print('O cliente não existe na lista de cadastro!')
-
-            time.sleep(4)
+            atualizar_cliente(clientes)
         elif opcaoMenuClientes == 4:
-            print('Exclusão de dados do CLIENTE')
-            print()
-
-            cpfCliente = input('Informe o CPF do cliente que deseja-se excluir: ')
-            print()
-
-            if cpfCliente in clientes:
-                print('CLIENTE ENCONTRADO!')
-                print()
-
-                resposta = input('Deseja realmente excluir esse cliente (s/n)? ').upper()
-                print()
-
-                if resposta == 'S':
-                    del clientes[cpfCliente]
-
-                    arq = open('clientes.txt', 'w')
-
-                    for cpf in clientes:
-                        arq.write(cpf + ';')
-                        arq.write(clientes[cpf][0] + ';')
-                        arq.write(clientes[cpf][1] + ';')
-                        arq.write(clientes[cpf][2] + '\n')
-
-                    arq.close()
-
-                    print('CLIENTE EXCLUÍDO COM SUCESSO!')
-                    time.sleep(1)
-                else:
-                    input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
-            else:
-                print('O cliente não está presente na lista de cadastro!')
-                time.sleep(2)       
+            excluir_cliente(clientes, locacoes)
         elif opcaoMenuClientes == 0:
             print('Retornando ao MENU PRINCIPAL...')
             time.sleep(1)
         else:
             print('Opção inválida!')
+
             time.sleep(2)
 
     elif opcaoMenuPrincipal == 2:
@@ -268,122 +136,13 @@ while opcaoMenuPrincipal != 0:
         os.system('cls')
 
         if opcaoMenuBicicletas == 1:
-            print('Cadastro das informações da BICICLETA: ')
-            print()
-
-            modeloBicicleta = input('Informe o modelo da bicicleta: ')
-            idBicicleta = int(input('Informe o ID da bicicleta: '))
-            statusBicicleta = input('Informe o status da bicicleta: ')
-            valorBicicleta = float(input('Informe o valor da bicicleta: '))
-
-            bicicletas[idBicicleta] = [modeloBicicleta, statusBicicleta, valorBicicleta]
-
-            arq = open('bicicletas.txt', 'w')
-
-            for idBicicleta in bicicletas:
-                arq.write(str(idBicicleta) + ';')
-                arq.write(bicicletas[idBicicleta][0] + ';')
-                arq.write(bicicletas[idBicicleta][1] + ';')
-                arq.write(str(bicicletas[idBicicleta][2]) + '\n')
-
-            arq.close()
-
-            print()
-            print('BICICLETA CADASTRADA COM SUCESSO!')
-            print()
-
-            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
+            cadastrar_bicicleta(bicicletas)
         elif opcaoMenuBicicletas == 2:
-            print('Visualização das informações da BICICLETA')
-            print()
-
-            idBicicleta = int(input('Informe o ID da bicicleta: '))
-            print()
-
-            if idBicicleta in bicicletas:
-                print('BICICLETA ENCONTRADA!')
-
-                print(f'''
-                MODELO: {bicicletas[idBicicleta][0]}
-                STATUS DA BICICLETA: {bicicletas[idBicicleta][1]}
-                VALOR: {bicicletas[idBicicleta][2]}
-                ''')
-            else:
-                print('A bicicleta não está na lista de cadastro!')
-
-            time.sleep(4)
+            exibir_bicicleta(bicicletas)
         elif opcaoMenuBicicletas == 3:
-            print('Atualização de dados da BICICLETA')
-            print()
-
-            idBicicleta = int(input('Informe o ID da bicicleta que deseja-se atualizar: '))
-
-            if idBicicleta in bicicletas:
-                print('BICICLETA ENCONTRADA!')
-
-                print(f'''
-                MODELO: {bicicletas[idBicicleta][0]}
-                STATUS DA BICICLETA: {bicicletas[idBicicleta][1]}
-                VALOR: {bicicletas[idBicicleta][2]}
-                ''')
-
-                novoModeloBicicleta = input('Informe o novo modelo da bicicleta: ')
-                novoStatusBicicleta = input('Informe o novo status da bicicleta: ')
-                novoValorBicicleta = float(input('Informe o novo valor da bicicleta: '))
-
-                bicicletas[idBicicleta] = [novoModeloBicicleta, novoStatusBicicleta, novoValorBicicleta]
-
-                arq = open('bicicletas.txt', 'w')
-
-                for idBicicleta in bicicletas:
-                    arq.write(str(idBicicleta) + ';')
-                    arq.write(bicicletas[idBicicleta][0] + ';')
-                    arq.write(bicicletas[idBicicleta][1] + ';')
-                    arq.write(str(bicicletas[idBicicleta][2]) + '\n')
-
-                arq.close()
-
-                print()
-                print('DADOS ATUALIZADOS COM SUCESSO!')
-            else:
-                print('A bicicleta não se encontra na lista de cadastro!')
-
-                time.sleep(4)
+            atualizar_bicicleta(bicicletas)
         elif opcaoMenuBicicletas == 4:
-            print('Exclusão de dados da BICICLETA')
-            print()
-
-            idBicicleta = int(input('Informe o ID da bicicleta que deseja-se excluir: '))
-            print()
-
-            if idBicicleta in bicicletas:
-                print('BICICLETA ENCONTRADA!')
-                print()
-
-                resposta = input('Deseja realmente excluir essa bicicleta (s/n)? ').upper()
-                print()
-
-                if resposta == 'S':
-                    del bicicletas[idBicicleta]
-
-                    arq = open('bicicletas.txt', 'w')
-
-                    for idBicicleta in bicicletas:
-                        arq.write(str(idBicicleta) + ';')
-                        arq.write(bicicletas[idBicicleta][0] + ';')
-                        arq.write(bicicletas[idBicicleta][1] + ';')
-                        arq.write(str(bicicletas[idBicicleta][2]) + '\n')
-
-                    arq.close()
-
-                    print('BICICLETA EXCLUÍDA COM SUCESSO!')
-                    time.sleep(1)
-                else:
-                    print('A BICICLETA NÃO FOI EXCLUÍDA E CONTINUA NA LISTA DE CADASTRO.')
-                    input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
-            else:
-                print('A bicicleta não está na lista de cadastro!')
-                time.sleep(2)
+            excluir_bicicleta(bicicletas, locacoes)
         elif opcaoMenuBicicletas == 0:
             print('Retornando ao MENU PRINCIPAL...')
             time.sleep(1)
@@ -401,132 +160,16 @@ while opcaoMenuPrincipal != 0:
         os.system('cls')
 
         if opcaoMenuLocacoes == 1:
-            print('Cadastro das informações da LOCAÇÃO: ')
-            print()
-
-            idLocacao = int(input('Informe o ID da locação: '))
-            checkinLocacao = input('Informe a data e hora do check-in da locação (dd/mm/aaaa hh:mm): ')
-            checkoutLocacao = input('Informe a data e hora do check-out da locação (dd/mm/aaaa hh:mm): ')
-            atrasoLocacao = int(input('Informe o tempo de atraso em minutos: '))
-            valorLocacao = float(input('Informe o valor da locação: '))
-
-            locacoes[idLocacao] = [checkinLocacao, checkoutLocacao, atrasoLocacao, valorLocacao]
-
-            arq = open('locacoes.txt', 'w')
-
-            for idLocacao in locacoes:
-                arq.write(str(idLocacao) + ';')
-                arq.write(locacoes[idLocacao][0] + ';')
-                arq.write(locacoes[idLocacao][1] + ';')
-                arq.write(str(locacoes[idLocacao][2]) + ';')
-                arq.write(str(locacoes[idLocacao][3]) + '\n')
-
-            arq.close()
-
-            print()
-            print('LOCAÇÃO CADASTRADA COM SUCESSO!')
-            print()
-
-            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
+            cadastrar_locacao(locacoes, clientes, bicicletas)
         elif opcaoMenuLocacoes == 2:
-            print('Visualização das informações da LOCAÇÃO')
-            print()
-
-            idLocacao = int(input('Informe o ID da locação: '))
-            print()
-
-            if idLocacao in locacoes:
-                print('LOCAÇÃO ENCONTRADA!')
-
-                print(f'''
-                CHECK-IN DA LOCAÇÃO: {locacoes[idLocacao][0]}
-                CHECK-OUT DA LOCAÇÃO: {locacoes[idLocacao][1]}
-                ATRASO: {locacoes[idLocacao][2]} minutos
-                VALOR DA LOCAÇÃO: {locacoes[idLocacao][3]}
-                ''')
-            else:
-                print('A locação não está na lista de cadastro!')
-
-            time.sleep(4)
+            exibir_locacao(locacoes, clientes, bicicletas)
         elif opcaoMenuLocacoes == 3:
-            print('Atualização de dados da LOCAÇÃO')
-            print()
-
-            idLocacao = int(input('Informe o ID da locação que deseja-se atualizar: '))
-            print()
-
-            if idLocacao in locacoes:
-                print('LOCAÇÃO ENCONTRADA!')
-
-                print(f'''
-                CHECK-IN DA LOCAÇÃO: {locacoes[idLocacao][0]}
-                CHECK-OUT DA LOCAÇÃO: {locacoes[idLocacao][1]}
-                ATRASO: {locacoes[idLocacao][2]} minutos
-                VALOR DA LOCAÇÃO: {locacoes[idLocacao][3]}
-                ''')
-
-                novoCheckInLocacao = input('Informe a nova data e hora do check-in da locação: ')
-                novoCheckOutLocacao = input('Informe a nova data e hora do check-out da locação: ')
-                novoAtrasoLocacao = input('Se houve atraso, informe o novo tempo de atraso: ')
-                novoValorLocacao = float(input('Informe o novo valor da locação: '))
-                
-                locacoes[idLocacao] = [novoCheckInLocacao, novoCheckOutLocacao, novoAtrasoLocacao, novoValorLocacao]
-
-                arq = open('locacoes.txt', 'w')
-
-                for idLocacao in locacoes:
-                    arq.write(str(idLocacao) + ';')
-                    arq.write(locacoes[idLocacao][0] + ';')
-                    arq.write(locacoes[idLocacao][1] + ';')
-                    arq.write(str(locacoes[idLocacao][2]) + ';')
-                    arq.write(str(locacoes[idLocacao][3]) + '\n')
-
-                arq.close()
-
-                print()
-                print('DADOS ATUALIZADOS COM SUCESSO!')
-            else:
-                print('A locação não está na lista de cadastro!')
-
-            time.sleep(4)
+            atualizar_locacao(locacoes, clientes, bicicletas)
         elif opcaoMenuLocacoes == 4:
-            print('Exclusão de dados da LOCAÇÃO')
-            print()
-
-            idLocacao = int(input('Informe o ID da locação que deseja-se excluir: '))
-            print()
-
-            if idLocacao in locacoes:
-                print('LOCAÇÃO ENCONTRADA!')
-                print()
-
-                resposta = input('Deseja realmente excluir essa locação (s/n)? ').upper()
-                print()
-
-                if resposta == 'S':
-                    del locacoes[idLocacao]
-
-                    arq = open('locacoes.txt', 'w')
-
-                    for idLocacao in locacoes:
-                        arq.write(str(idLocacao) + ';')
-                        arq.write(locacoes[idLocacao][0] + ';')
-                        arq.write(locacoes[idLocacao][1] + ';')
-                        arq.write(str(locacoes[idLocacao][2]) + ';')
-                        arq.write(str(locacoes[idLocacao][3]) + '\n')
-
-                    arq.close()
-
-                    print('LOCAÇÃO EXCLUÍDA COM SUCESSO!')
-                    time.sleep(1)
-                else:
-                    print('A LOCAÇÃO NÃO FOI EXCLUÍDA E CONTINUA NA LISTA DE CADASTRO.')
-                    input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
-            else:
-                print('A locação não existe na lista de cadastro!')
-                time.sleep(2)
+            excluir_locacao(locacoes, bicicletas)
         elif opcaoMenuLocacoes == 0:
             print('Retornando ao MENU PRINCIPAL...')
+
             time.sleep(1)
         else:
             print('Opção inválida!')
@@ -542,39 +185,23 @@ while opcaoMenuPrincipal != 0:
         os.system('cls')
 
         if opcaoMenuRelatorio == 1:
-            print('LISTAGEM DE TODOS OS CLIENTES: ')
-
-            for cpfCliente in clientes:
-                print(f'''
-                NOME: {clientes[cpfCliente][0]}
-                TELEFONE: {clientes[cpfCliente][1]}
-                E-MAIL: {clientes[cpfCliente][2]}
-                ''')
-            
-            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
+            listar_clientes(clientes)
         elif opcaoMenuRelatorio == 2:
-            print('LISTAGEM DE TODAS AS BICICLETAS: ')
-
-            for idBicicleta in bicicletas:
-                print(f'''
-                MODELO: {bicicletas[idBicicleta][0]}
-                STATUS DA BICICLETA: {bicicletas[idBicicleta][1]}
-                VALOR: {bicicletas[idBicicleta][2]}
-                ''')
-            
-            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
+            clientes_mes_nascimento(clientes)
         elif opcaoMenuRelatorio == 3:
-            print('LISTAGEM DE TODAS AS LOCAÇÕES: ')
-
-            for idLocacao in locacoes:
-                print(f'''
-                CHECK-IN DA LOCAÇÃO: {locacoes[idLocacao][0]}
-                CHECK-OUT DA LOCAÇÃO: {locacoes[idLocacao][1]}
-                ATRASO: {locacoes[idLocacao][2]} minutos
-                VALOR DA LOCAÇÃO: {locacoes[idLocacao][3]}
-                ''')
-
-            input('Pressione <ENTER> para retornar ao MENU PRINCIPAL...')
+            clientes_bicicleta_alugada(clientes, bicicletas, locacoes)
+        elif opcaoMenuRelatorio == 4:
+            listar_bicicletas(bicicletas)
+        elif opcaoMenuRelatorio == 5:
+            bicicletas_faixa_preco(bicicletas)
+        elif opcaoMenuRelatorio == 6:
+            bicicletas_alugadas_mais_2_dias(clientes, bicicletas, locacoes)
+        elif opcaoMenuRelatorio == 7:
+            listar_locacoes(locacoes, clientes, bicicletas)
+        elif opcaoMenuRelatorio == 8:
+            locacoes_com_atraso(locacoes, clientes, bicicletas)
+        elif opcaoMenuRelatorio == 9:
+            locacoes_sem_atraso_cliente_a(locacoes, clientes, bicicletas)
         elif opcaoMenuRelatorio == 0:
             print('Retornando ao MENU PRINCIPAL...')
             time.sleep(1)
